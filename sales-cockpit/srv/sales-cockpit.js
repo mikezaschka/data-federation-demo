@@ -15,10 +15,10 @@ export default class SalesCockpit extends cds.ApplicationService {
             })
         })
 
-        // REST sources have no CDS model, so there is no projection to derive a
-        // field mapping from — translate the API's snake_case fields ourselves.
-        pipelines.on('PIPELINE.MAP', 'Shipments', (req) => {
-            req.data.targetRecords = req.data.sourceRecords.map((r) => ({
+        // REST sources have no CDS model — map snake_case → entity fields.
+        // Use `before` (not `on`): the default MAP router does not call next().
+        pipelines.before('PIPELINE.MAP', 'Shipments', (req) => {
+            req.data.sourceRecords = req.data.sourceRecords.map((r) => ({
                 orderId:   r.order_id,
                 status:    r.status_text,
                 carrier:   r.carrier_name,

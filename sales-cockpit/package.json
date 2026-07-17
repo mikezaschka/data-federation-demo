@@ -1,17 +1,17 @@
 {
-  "name": "data-federation-demo-sales-cockpit",
+  "name": "sales-cockpit",
   "version": "1.0.0",
   "type": "module",
   "dependencies": {
-    "@sap-cloud-sdk/connectivity": "^4",
-    "@sap-cloud-sdk/http-client": "^4",
-    "@sap-cloud-sdk/resilience": "^4",
+    "@cap-js/mcp": "^1.1.1",
+    "@sap-cloud-sdk/connectivity": "^4.7.0",
+    "@sap-cloud-sdk/http-client": "^4.7.0",
+    "@sap-cloud-sdk/resilience": "^4.7.0",
     "@sap/cds": "^10",
-    "cds-caching": "^2.0.1",
-    "cds-data-federation": "^0.3.2",
+    "cds-caching": "^2.0.2",
+    "cds-data-federation": "^0.3.3",
     "cds-data-pipeline": "^0.3.3",
     "data-federation-demo-fx-api": "file:../fx-service/apis/fx-service"
-
   },
   "devDependencies": {
     "@cap-js/sqlite": "^3"
