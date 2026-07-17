@@ -1,12 +1,8 @@
 # Sales Cockpit
 @baseUrl = http://localhost:4004/odata/v4/sales-cockpit
 
-### 1. Get customers from Northwind on delegate with $filters
-GET {{baseUrl}}/Customers?$filter=Country eq 'Germany'&$top=5
-
-
-
-
+### 1. Get customers from Northwind on delegate 
+GET {{baseUrl}}/Customers
 
 ### 2. Get customers from Northwind with customized Consumption View
 GET {{baseUrl}}/Customers?$filter=country eq 'Germany'&$top=5
@@ -46,7 +42,7 @@ GET {{baseUrl}}/ExchangeRates
 GET {{baseUrl}}/FreightByCountryEUR?$orderby=freightEUR desc
 
 ### 12. Pipeline management API: list pipelines + runs
-GET http://localhost:4004/pipeline/Pipelines?$expand=runs($top=3;$orderby=startedAt desc)
+GET http://localhost:4004/pipeline/Pipelines?$expand=runs($top=3;$orderby=startTime desc)
 
 ### 13. Pipeline management API: trigger a manual run
 POST http://localhost:4004/pipeline/execute
