@@ -3,7 +3,7 @@
 Companion project for the two-part SAP Community blog series **"The Full Picture: Federating, Replicating, and Caching Remote Data in CAP"**:
 
 - **[Part 1 — Concepts](https://community.sap.com/t5/technology-blog-posts-by-members/federating-replicating-and-caching-remote-data-in-cap-part-1/ba-p/14402349)** — terminology, what CAP provides out of the box, and how the plugins ([`cds-data-federation`](https://www.npmjs.com/package/cds-data-federation), [`cds-data-pipeline`](https://www.npmjs.com/package/cds-data-pipeline), [`cds-caching`](https://github.com/mikezaschka/cds-caching)) close the gaps.
-- **Part 2 — Hands-on walkthrough** *(link follows)* — builds this project step by step.
+- **[Part 2 — Hands-on walkthrough](https://community.sap.com/t5/technology-blog-posts-by-members/federating-replicating-and-caching-remote-data-in-cap-part-2/ba-p/14442604)** — builds this project step by step.
 
 This repo contains the **final state** of the walkthrough. A condensed step-by-step guide to reach it lives in **[GUIDE.md](./GUIDE.md)** — the blog post has the full story.
 

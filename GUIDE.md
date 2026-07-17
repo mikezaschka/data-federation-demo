@@ -2,7 +2,7 @@
 
 > Condensed instructions to rebuild this project from scratch. This repo contains the **final state**; the steps below document how to reach it.
 >
-> For the full story — the reasoning behind each step and what is standard CAP vs. what the plugins add — read the blog posts: [Part 1 — Concepts](https://community.sap.com/t5/technology-blog-posts-by-members/federating-replicating-and-caching-remote-data-in-cap-part-1/ba-p/14402349) · Part 2 — Walkthrough *(link follows)*.
+> For the full story — the reasoning behind each step and what is standard CAP vs. what the plugins add — read the blog posts: [Part 1 — Concepts](https://community.sap.com/t5/technology-blog-posts-by-members/federating-replicating-and-caching-remote-data-in-cap-part-1/ba-p/14402349) · [Part 2 — Walkthrough](https://community.sap.com/t5/technology-blog-posts-by-members/federating-replicating-and-caching-remote-data-in-cap-part-2/ba-p/14442604).
 
 **Prerequisites:** Node.js ≥ 22, `@sap/cds` 10, `@sap/cds-dk` globally, network access to `services.odata.org`. All test requests are in [`requests.http`](./requests.http).
 
