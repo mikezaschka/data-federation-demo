@@ -11,13 +11,12 @@
     "@sap/cds-dk": ">=10"
   },
   "scripts": {
-    "start": "cds-serve",
+    "start": "cds-serve --port 4005",
     "watch": "cds watch --port 4005",
     "export": "cds export srv/fx-service.cds --data"
   },
   "cds": {
     "requires": {
-      "db": { "kind": "sqlite", "credentials": { "url": "db.sqlite" } },
       "messaging": { "kind": "file-based-messaging" }
     }
   }
