@@ -1,0 +1,60 @@
+{
+  "name": "data-federation-demo-sales-cockpit",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4",
+    "@sap/cds": "^10",
+    "cds-caching": "^2.0.1",
+    "cds-data-federation": "^0.3.2",
+    "cds-data-pipeline": "^0.3.3",
+    "data-federation-demo-fx-api": "file:../fx-service/apis/fx-service"
+
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^3"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "northwind_v4": {
+        "kind": "odata",
+        "model": "srv/external/northwind-v4",
+        "credentials": {
+          "url": "https://services.odata.org/V4/Northwind/Northwind.svc"
+        }
+      },
+      "data-federation-cache": {
+        "kind": "sqlite"
+      },
+      "data-pipeline": {
+        "management": {
+          "reuse": {
+            "api": true,
+            "console": true
+          }
+        }
+      },
+      "FXService": {
+        "kind": "hcql",
+        "credentials": {
+          "url": "http://localhost:4005/hcql/fx"
+        }
+      },
+      "messaging": {
+        "kind": "file-based-messaging"
+      },
+      "TrackingAPI": {
+        "kind": "rest",
+        "credentials": {
+          "url": "http://localhost:4006"
+        }
+      }
+    }
+  }
+}

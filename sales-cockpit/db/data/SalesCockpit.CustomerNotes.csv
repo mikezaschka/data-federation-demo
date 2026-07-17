@@ -1,0 +1,25 @@
+ID,author,note,customer_customerId,createdAt
+d86600b8-f596-47a3-83be-fae4c2d0786f,John Smith,Initial contact established. Customer interested in our premium product line.,ALFKI,2026-01-12 09:30:00
+5f2a1c7b-3e44-4b9a-9c21-8d1e6f0a2b31,Jane Doe,Follow-up call scheduled for next quarter to discuss volume discounts.,ALFKI,2026-02-03 14:15:00
+a1b2c3d4-e5f6-4789-abcd-1234567890ab,Michael Brown,Sent updated catalog and pricing sheet via email.,ALFKI,2026-03-18 11:00:00
+b26ce5d4-d621-4019-ab95-d336554351bb,Jane Smith,Customer requested a product demo for the new seasonal range.,BLAUS,2026-01-20 10:45:00
+c3d4e5f6-a7b8-4901-bcde-2345678901bc,Sarah Johnson,Demo completed successfully. Awaiting purchase decision.,BLAUS,2026-02-14 16:20:00
+d4e5f6a7-b8c9-4012-cdef-3456789012cd,Michael Brown,Contract renewal discussed. Positive feedback on service quality.,DRACD,2026-01-08 13:00:00
+e5f6a7b8-c9d0-4123-def0-4567890123de,John Smith,Delivery delay reported by customer. Escalated to logistics team.,DRACD,2026-02-22 09:10:00
+f6a7b8c9-d0e1-4234-ef01-5678901234ef,Emily Davis,Issue resolved. Customer satisfied with the compensation offer.,DRACD,2026-03-05 15:30:00
+a7b8c9d0-e1f2-4345-f012-6789012345fa,Sarah Johnson,New order placed for bulk delivery. Payment terms confirmed.,FRANK,2026-01-25 08:50:00
+b8c9d0e1-f2a3-4456-0123-789012345601,Jane Doe,Customer inquired about eco-friendly packaging options.,FRANK,2026-02-28 12:40:00
+c9d0e1f2-a3b4-4567-1234-890123456712,Emily Davis,Quarterly business review meeting held. Renewed annual agreement.,KOENE,2026-01-15 14:00:00
+d0e1f2a3-b4c5-4678-2345-901234567823,Michael Brown,Customer expanding to new region. Discussed additional supply needs.,KOENE,2026-03-10 10:15:00
+e1f2a3b4-c5d6-4789-3456-012345678934,John Smith,First-time order received. Onboarding process initiated.,LEHMS,2026-02-01 09:00:00
+f2a3b4c5-d6e7-4890-4567-123456789045,Sarah Johnson,Provided training on the online ordering portal.,LEHMS,2026-03-12 11:30:00
+a3b4c5d6-e7f8-4901-5678-234567890156,Jane Smith,Customer reported high satisfaction with recent shipment quality.,MORGK,2026-01-30 15:45:00
+b4c5d6e7-f8a9-4012-6789-345678901267,Emily Davis,Negotiating multi-year framework agreement.,MORGK,2026-02-18 13:20:00
+c5d6e7f8-a9b0-4123-7890-456789012378,Michael Brown,Customer requested samples of new organic product line.,OTTIK,2026-01-22 10:00:00
+d6e7f8a9-b0c1-4234-8901-567890123489,John Smith,Samples shipped. Feedback expected within two weeks.,OTTIK,2026-02-09 16:00:00
+e7f8a9b0-c1d2-4345-9012-678901234590,Jane Doe,Customer placed largest order to date. Preparing priority delivery.,QUICK,2026-01-11 08:30:00
+f8a9b0c1-d2e3-4456-0123-789012345601,Sarah Johnson,Discussed loyalty program benefits. Customer enrolled.,QUICK,2026-03-02 14:50:00
+a9b0c1d2-e3f4-4567-1234-890123456712,Emily Davis,Routine check-in call. No outstanding issues reported.,TOMSP,2026-02-05 09:40:00
+b0c1d2e3-f4a5-4678-2345-901234567823,Jane Smith,Customer interested in seasonal promotional bundle.,TOMSP,2026-03-15 12:10:00
+c1d2e3f4-a5b6-4789-3456-012345678934,Michael Brown,Introduced new account manager to the customer.,WANDK,2026-01-18 11:20:00
+d2e3f4a5-b6c7-4890-4567-123456789045,John Smith,Customer requested revised quote with updated volumes.,WANDK,2026-02-26 15:00:00

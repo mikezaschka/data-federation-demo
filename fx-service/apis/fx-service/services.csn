@@ -1,0 +1,41 @@
+{
+  "definitions": {
+    "FXService": {
+      "@source": "srv/fx-service.cds",
+      "kind": "service",
+      "@hcql": true,
+      "@odata": true,
+      "@path": "fx",
+      "@cds.external": 2
+    },
+    "FXService.ExchangeRates": {
+      "kind": "entity",
+      "elements": {
+        "currency": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "base": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "rate": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 4
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v7.0.1",
+    "compilerCsnFlavor": "inferred",
+    "flavor": "inferred",
+    "minified": true
+  },
+  "$version": "2.0"
+}

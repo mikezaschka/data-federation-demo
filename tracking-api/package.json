@@ -1,0 +1,9 @@
+{
+  "name": "data-federation-demo-tracking-api",
+  "version": "1.0.0",
+  "description": "Plain JSON-over-HTTP shipment-tracking API (no CAP, no CDS model) — REST source for the Sales Cockpit demo.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

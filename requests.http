@@ -1,0 +1,82 @@
+# Sales Cockpit
+@baseUrl = http://localhost:4004/odata/v4/sales-cockpit
+
+### 1. Get customers from Northwind on delegate with $filters
+GET {{baseUrl}}/Customers?$filter=Country eq 'Germany'&$top=5
+
+
+
+
+
+### 2. Get customers from Northwind with customized Consumption View
+GET {{baseUrl}}/Customers?$filter=country eq 'Germany'&$top=5
+
+### 3. Get customers from Northwind with Consumption View filters
+GET {{baseUrl}}/GermanCustomers
+
+### 4. Get customer notes for a customer (local -> remote)
+GET {{baseUrl}}/CustomerNotes?$expand=customer&$filter=customer/companyName eq 'Alfreds Futterkiste'
+
+### 5. Get customer notes for a customer (remote -> local)
+GET {{baseUrl}}/Customers('ALFKI')?$expand=notes
+
+### 6. Get suppliers (response cache) — fire twice: cold → remote, warm → cache hit
+GET {{baseUrl}}/Suppliers?$top=10
+
+### 6b. Different query → cache miss (response cache keys on the exact query)
+GET {{baseUrl}}/Suppliers?$filter=country eq 'Germany'
+
+### 7. Get products from Northwind (entity cache — full snapshot in SQLite)
+GET {{baseUrl}}/Products
+
+### 7b. Any query variation is still served locally within the TTL
+GET {{baseUrl}}/Products?$filter=unitPrice gt 100
+
+### 8. Get sales orders from Northwind (replicated)
+GET {{baseUrl}}/SalesOrders?$apply=groupby((shipCountry),aggregate(freight with sum as totalFreight))&$orderby=totalFreight desc
+
+### 9. Get sales orders from Northwind with notes (replicated -> local join)
+// replicated → local join: each order carries my local notes for its customer (pure SQL)
+GET {{baseUrl}}/SalesOrders?$expand=notes&$top=5
+
+### 10. Get exchange rates (replicated from the FX CAP app over HCQL)
+GET {{baseUrl}}/ExchangeRates
+
+### 11. Join two replicated remotes locally: freight per country in EUR
+GET {{baseUrl}}/FreightByCountryEUR?$orderby=freightEUR desc
+
+### 12. Pipeline management API: list pipelines + runs
+GET http://localhost:4004/pipeline/Pipelines?$expand=runs($top=3;$orderby=startedAt desc)
+
+### 13. Pipeline management API: trigger a manual run
+POST http://localhost:4004/pipeline/execute
+Content-Type: application/json
+
+{ "name": "ExchangeRates", "mode": "full" }
+
+### 14. FX service: silent update → picked up by the next scheduled DELTA run (watch the logs, then re-check 15)
+POST http://localhost:4005/odata/v4/fx/updateRate
+Content-Type: application/json
+
+{ "currency": "USD", "rate": 0.9250 }
+
+### 15. Verify: stale until the next delta run (≤ 60s), then updated
+GET {{baseUrl}}/ExchangeRates?$filter=currency eq 'USD'
+
+### 15b. FX service: update + RateChanged event → immediate event-driven micro-run in the cockpit
+POST http://localhost:4005/odata/v4/fx/updateRateAndNotify
+Content-Type: application/json
+
+{ "currency": "USD", "rate": 0.9312 }
+
+### 16. Custom REST API: live remote + local notes + replicated stats in ONE custom handler
+GET http://localhost:4004/api/customerBrief?customerId=ALFKI
+
+### 17. Shipments — replicated from a plain REST API (no CDS model)
+GET {{baseUrl}}/Shipments?$filter=status ne 'delivered'&$orderby=updatedAt desc
+
+### 18. Everything about an order: OData-sourced order + REST-sourced shipment + local notes, one local join
+GET {{baseUrl}}/SalesOrders?$expand=shipment,notes&$top=5
+
+### 19. The plain REST API directly (what the adapter sees)
+GET http://localhost:4006/api/shipments?offset=0&limit=5
