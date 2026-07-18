@@ -277,7 +277,7 @@ All three pipelines with runs, row counts, and wire protocol. Management API: re
 
 ## Step 10 — Custom REST endpoint
 
-Create [`srv/cockpit-api.cds`](./sales-cockpit/srv/cockpit-api.cds) — a `@protocol: 'rest'` service whose `customerBrief` function combines a live delegate read, a local read, and a replicated read:
+Create [`srv/cockpit-api.cds`](./sales-cockpit/srv/cockpit-api.cds) — a `@protocol: 'rest'` service whose `customerBrief` function combines a live delegate + local notes expand with a replicated aggregate:
 
 ```cds
 using { SalesCockpit } from './sales-cockpit';
@@ -322,30 +322,37 @@ import cds from '@sap/cds'
 export default class CockpitAPI extends cds.ApplicationService {
     async init() {
         const cockpit = await cds.connect.to('SalesCockpit')
-        const { Customers, CustomerNotes, SalesOrders } = cockpit.entities
 
         this.on('customerBrief', async (req) => {
             const { customerId } = req.data
 
-            // 1. Live remote read — the delegate handler forwards this to Northwind.
-            const customer = await cockpit
-                .read(Customers, { customerId })
-                .columns('customerId', 'companyName', 'city', 'country')
+            // 1+2. Live remote customer + local notes via association expand.
+            const [customer] = await cockpit.read`
+                Customers {
+                    customerId, companyName, city, country,
+                    notes { author, note }
+                }
+            `.where`customerId = ${customerId}`
             if (!customer) return req.error(404, `No customer '${customerId}'`)
 
-            // 2. Local read — the reps' own notes from SQLite.
-            const notes = await cockpit
-                .read(CustomerNotes)
-                .columns('author', 'note')
-                .where({ customer_customerId: customerId })
-
             // 3. Replicated read — a plain local table, kept in sync by the pipeline.
-            const [orderStats] = await cockpit
-                .read(SalesOrders)
-                .columns('count(*) as orderCount', 'sum(freight) as totalFreight')
-                .where({ customerId })
+            const [orderStats] = await cockpit.read`
+                SalesOrders {
+                    count(*) as orderCount,
+                    sum(freight) as totalFreight
+                }
+            `.where`customerId = ${customerId}`
 
-            return { customer, notes, orderStats }
+            return {
+                customer: {
+                    customerId: customer.customerId,
+                    companyName: customer.companyName,
+                    city: customer.city,
+                    country: customer.country,
+                },
+                notes: customer.notes,
+                orderStats,
+            }
         })
 
         return super.init()
